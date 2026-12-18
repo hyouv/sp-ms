@@ -1,0 +1,20 @@
+SP-MS is an unofficial research project, unaffiliated with Hypergryph or Yostar.
+
+Code in this repository is distributed under the GNU General Public License,
+version 3 or (at your option) any later version. See LICENSE.
+
+The layout probe adapts the worker and target-layout experiment in
+https://github.com/hyouv/sp-coop (42cac7f5752fa7e97d77bc77764d56319dcd2c36).
+SP-MS adds optional trace capture, matched layout replay, paired reporting
+and a standalone project structure. The upstream code remains a Git submodule.
+
+The upstream headless engine is derived from
+https://github.com/sganggs/Stronghold-Protocol
+at revision 55f528e9fc4872388360ee85e13eca8594856204.
+Copyright (C) 2026 Stronghold-Protocol contributors.
+
+The license for code does not cover third-party game assets, game text,
+or game data. Rights belong to their respective holders. See the upstream
+LICENSE, NOTICE.md and THIRD-PARTY-NOTICES.md under
+vendor/sp-coop/migration-20261203-coop_local-v0.6.1/artifacts/packages/
+stronghold-calibrated-engine-20261126/simulator/engine/ for the original notices.

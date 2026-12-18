@@ -1,0 +1,37 @@
+# Local artifacts, traces, and checkpoints
+/runs/
+/data/
+/datasets/
+/reports/
+/checkpoints/
+/weights/
+/outputs/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.pkl
+*.npz
+*.log
+*.jsonl
+*.json.gz
+*.tmp
+*.pid
+# Credentials and developer tools
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.ppk
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.idea/
+.vscode/
+.DS_Store
+node_modules/

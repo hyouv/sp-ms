@@ -1,0 +1,5 @@
+# Only needed to run the frozen policy collector. Install a CUDA-enabled
+# PyTorch build for your GPU before using this requirements file.
+torch>=2.6
+numpy>=1.24
+psutil>=5.9

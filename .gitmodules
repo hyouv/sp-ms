@@ -1,0 +1,3 @@
+[submodule "vendor/sp-coop"]
+	path = vendor/sp-coop
+	url = https://github.com/hyouv/sp-coop.git
