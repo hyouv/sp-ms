@@ -2,6 +2,31 @@
 
 这项实验测量固定出战阵容下，改变一名玩家的站位与朝向能获得多少改善。使用 N25–N30 蒸馏 M0，按 42cac7f 的多人 u0 配置加载 team 模型，贪心决策、BF16、原版 Match 和 pegasus-addition-v1。无需训练。常规 worker 仅在显式设置 ARK_PROBE_TRACES 时启用录制。
 
+## 快速开始
+
+需要 Python 3.10+ 和 Node.js 24。下列检查无需 GPU、模型权重或第三方 Python 包。
+
+```sh
+git clone --recurse-submodules https://github.com/hyouv/sp-ms.git
+cd sp-ms
+python -m sp_ms.catalog
+python -m unittest discover -s tests
+node --test tests/probe.test.mjs
+node src/probe_seeds.mjs 1100000320 3
+```
+
+如果已经克隆主仓库，先执行 `git submodule update --init --recursive`。最后一条命令通过开局公开信息筛选自然抽中矩兽的种子，预期输出 `[1100000322,1100000323,1100000324]`。
+
+从工作区直接启动实验。将采集数据、指标、报告和需要保留的权重写入 `runs/<实验名>/`。
+
+已有录制数据时可直接在 CPU 上重放。数据目录需要包含配套的 `plan.json` 和 `traces/<seed>.json.gz`。示例抽取一组普通战和一组矩兽战。
+
+```sh
+python -m sp_ms.probe_run --data runs/example/data --output runs/example/results --workers 2 --normal 1 --beast 1
+```
+
+报告写到 `results/report.md` 和 `results/summary.json`。逐项最优值使用事后结算，只用于衡量这批候选的改善空间。验证模型收益还需要在未见房间中仅凭战前信息选方案。
+
 ## 输出
 
 每次实验使用单独的 OUT 目录。进入该目录后可用以下命令检查状态。
